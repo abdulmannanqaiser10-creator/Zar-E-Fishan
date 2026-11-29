@@ -1,68 +1,83 @@
+/**
+ * Home page testimonials.
+ * Set isSample: false on all items (or remove sample items) when replacing
+ * with verified client feedback — the demo note on Home disappears automatically
+ * when no testimonial has isSample: true.
+ */
 export const testimonials = [
   {
     id: 1,
-    name: 'Ayesha Khan',
-    role: 'Homeowner, Lahore',
+    name: 'Ayesha R.',
+    role: 'Homeowner, DHA Karachi',
     quote:
-      'Zar-E-Fishan transformed our home into a calm, luxurious retreat. Every detail feels intentional and timeless.',
-    image:
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+      'Our living room feature wall with PVC panels looks far more polished than paint ever did. The team was clear on timelines and the finish feels premium without being hard to maintain.',
+    rating: 5,
+    avatar: null,
+    initials: 'AR',
+    isSample: true,
   },
   {
     id: 2,
-    name: 'Omar Siddiqui',
-    role: 'CEO, Atelier Collective',
+    name: 'Bilal H.',
+    role: 'Apartment Owner, Clifton',
     quote:
-      'Our office redesign elevated both culture and client perception. The process was seamless and beautifully managed.',
-    image:
-      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80',
+      'We chose SPC flooring for the kitchen and corridor. It handles daily traffic well, looks like wood, and cleaning is straightforward — exactly what we needed for a busy household.',
+    rating: 5,
+    avatar: null,
+    initials: 'BH',
+    isSample: true,
   },
   {
     id: 3,
-    name: 'Sara Malik',
-    role: 'Residence Client, Islamabad',
+    name: 'Sana M.',
+    role: 'Residence Client, Bahria Town',
     quote:
-      'From concept to styling, the team delivered beyond expectations. The spaces feel personal, refined, and livable.',
-    image:
-      'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80',
+      'The wallpaper selection for our bedroom was thoughtful. They helped us pick a pattern that suits the room size, and installation was neat around edges and switches.',
+    rating: 5,
+    avatar: null,
+    initials: 'SM',
+    isSample: true,
   },
   {
     id: 4,
-    name: 'Hassan Raza',
-    role: 'Boutique Hotel Owner',
+    name: 'Omar K.',
+    role: 'Office Manager, PECHS',
     quote:
-      'Their eye for material, light, and atmosphere created an experience our guests consistently praise.',
-    image:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+      'Window blinds across our open-plan office reduced glare without darkening the space. Measurement and fitting were organised, and the fabrics look professional.',
+    rating: 5,
+    avatar: null,
+    initials: 'OK',
+    isSample: true,
+  },
+  {
+    id: 5,
+    name: 'Fatima N.',
+    role: 'Homeowner, Gulshan',
+    quote:
+      'Our gypsum ceiling with cove lighting changed how the drawing room feels in the evening. Soft light, clean lines, and a finished look we are happy to show guests.',
+    rating: 5,
+    avatar: null,
+    initials: 'FN',
+    isSample: true,
+  },
+  {
+    id: 6,
+    name: 'Hassan A.',
+    role: 'Villa Owner, Karachi',
+    quote:
+      'From flooring to custom wood work for the TV wall, Zar-e-Fishan kept communication simple. The spaces feel coordinated and practical for how we actually live.',
+    rating: 5,
+    avatar: null,
+    initials: 'HA',
+    isSample: true,
   },
 ];
+
+export const hasSampleTestimonials = testimonials.some((t) => t.isSample);
 
 export const stats = [
   { id: 1, value: 150, suffix: '+', label: 'Projects Completed' },
   { id: 2, value: 12, suffix: '+', label: 'Years of Excellence' },
   { id: 3, value: 98, suffix: '%', label: 'Client Satisfaction' },
   { id: 4, value: 40, suffix: '+', label: 'Design Awards' },
-];
-
-export const milestones = [
-  {
-    year: '2014',
-    title: 'Studio Founded',
-    text: 'Zar-E-Fishan began as a boutique atelier focused on refined residential interiors.',
-  },
-  {
-    year: '2017',
-    title: 'Commercial Expansion',
-    text: 'Expanded into workplaces and hospitality, bringing brand storytelling into built space.',
-  },
-  {
-    year: '2020',
-    title: 'Full-Service Studio',
-    text: 'Introduced turnkey renovation, custom furniture, and advanced 3D visualization.',
-  },
-  {
-    year: '2024',
-    title: 'Regional Recognition',
-    text: 'Recognized for luxury residential work and sustainable material-led design.',
-  },
 ];

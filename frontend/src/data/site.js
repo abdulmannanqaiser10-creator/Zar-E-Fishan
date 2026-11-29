@@ -1,3 +1,5 @@
+import { services } from './services';
+
 export const site = {
   brand: 'ZAR-E-FISHAN',
   brandSuffix: 'INTERIORS',
@@ -22,15 +24,11 @@ export const site = {
     'https://www.google.com/maps?q=Shop+%23+2,+Plot+no.46-C,+25th+Commercial+Street,+Tauheed+Commercial+Area,+Phase+V,+DHA,+Karachi&output=embed',
 };
 
-export const navServiceLinks = [
-  { label: 'Wall Decor', to: '/services#wall-decor' },
-  { label: 'Flooring', to: '/services#flooring' },
-  { label: 'Window Blinds', to: '/services#window-blinds' },
-  { label: 'Wood Works', to: '/services#wood-works' },
-  { label: 'False Ceiling', to: '/services#false-ceiling' },
-  { label: 'PVC Folding Door', to: '/services#pvc-folding-door' },
-  { label: 'Home Decor', to: '/services#home-decor' },
-];
+/** Navbar Services dropdown — derived from shared services catalogue */
+export const navServiceLinks = services.map((service) => ({
+  label: service.title,
+  to: `/services#${service.slug}`,
+}));
 
 export const homeFeatures = [
   { id: 1, label: 'Premium Quality', icon: 'quality' },
@@ -105,58 +103,21 @@ export const designServices = [
   },
 ];
 
-/** Homepage icon bar — aligned with product categories */
+/** Homepage icon bar — highlights from shared services catalogue */
 export const iconBarServices = [
-  { id: 'wall-decor', label: 'Wall Decor', icon: 'panels', hash: 'wall-decor' },
-  { id: 'flooring', label: 'Flooring', icon: 'vinyl', hash: 'flooring' },
+  { id: 'pvc-wpc-wall-panels', label: 'Wall Panels', icon: 'panels', hash: 'pvc-wpc-wall-panels' },
+  { id: 'vinyl-flooring', label: 'Vinyl Flooring', icon: 'vinyl', hash: 'vinyl-flooring' },
   { id: 'window-blinds', label: 'Window Blinds', icon: 'blinds', hash: 'window-blinds' },
-  { id: 'wood-works', label: 'Wood Works', icon: 'wood', hash: 'wood-works' },
-  { id: 'false-ceiling', label: 'False Ceiling', icon: 'ceiling', hash: 'false-ceiling' },
-  {
-    id: 'pvc-folding-door',
-    label: 'PVC Folding Door',
-    icon: 'spc',
-    hash: 'pvc-folding-door',
-  },
+  { id: 'customised-wood-works', label: 'Wood Works', icon: 'wood', hash: 'customised-wood-works' },
+  { id: 'pop-gypsum-false-ceiling', label: 'False Ceiling', icon: 'ceiling', hash: 'pop-gypsum-false-ceiling' },
+  { id: 'wallpapers', label: 'Wallpapers', icon: 'wallpaper', hash: 'wallpapers' },
   { id: 'home-decor', label: 'Home Decor', icon: 'decor', hash: 'home-decor' },
 ];
 
-/** Homepage / services featured cards */
-export const homeServiceCards = [
-  {
-    id: 'wall-decor',
-    title: 'Wall Decor',
-    image:
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=80',
-  },
-  {
-    id: 'flooring',
-    title: 'Flooring',
-    image:
-      'https://images.unsplash.com/photo-1615876234722-c60c4b1e0b7e?auto=format&fit=crop&w=1000&q=80',
-  },
-  {
-    id: 'window-blinds',
-    title: 'Window Blinds',
-    image:
-      'https://images.unsplash.com/photo-1505691938895-1758d7feb511?auto=format&fit=crop&w=1000&q=80',
-  },
-  {
-    id: 'wood-works',
-    title: 'Wood Works',
-    image:
-      'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1000&q=80',
-  },
-  {
-    id: 'false-ceiling',
-    title: 'False Ceiling',
-    image:
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80',
-  },
-  {
-    id: 'home-decor',
-    title: 'Home Decor',
-    image:
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80',
-  },
-];
+/** Homepage / services featured cards — first 6 from shared catalogue */
+export const homeServiceCards = services.slice(0, 6).map((service) => ({
+  id: service.slug,
+  title: service.title,
+  image: service.image,
+  alt: service.alt,
+}));
