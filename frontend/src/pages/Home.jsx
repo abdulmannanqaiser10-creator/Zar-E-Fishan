@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import SEO from '../components/SEO';
 import HeroVideo from '../components/HeroVideo';
 import { homeServiceCards, iconBarServices } from '../data/site';
-import { featuredProjects, hasSampleProjects } from '../data/projects';
+import { featuredProjects } from '../data/projects';
 import { testimonials, hasSampleTestimonials } from '../data/testimonials';
 import '../styles/home.css';
 
@@ -272,18 +272,16 @@ const Home = () => {
                 {...fadeUp}
                 transition={{ ...fadeUp.transition, delay: reduceMotion ? 0 : i * 0.05 }}
               >
-                <Link to="/projects" className="home-project-card__link">
+                <Link to={`/projects#${project.slug}`} className="home-project-card__link">
                   <div className="home-project-card__media">
                     <img
                       src={project.image}
                       alt={project.alt || project.title}
-                      width={900}
-                      height={560}
-                      loading="lazy"
+                      width={project.orientation === 'portrait' ? 720 : 900}
+                      height={project.orientation === 'portrait' ? 900 : 560}
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      style={{ objectPosition: project.objectPosition || 'center' }}
                     />
-                    {project.isSample && (
-                      <span className="demo-badge">Sample Showcase</span>
-                    )}
                     <div className="home-project-card__hover">
                       <span>View Project</span>
                     </div>
@@ -299,12 +297,6 @@ const Home = () => {
             ))}
           </div>
 
-          {hasSampleProjects && (
-            <p className="sample-note">
-              Showcase projects are illustrative samples. Replace with verified project photos
-              from Zar-e-Fishan.
-            </p>
-          )}
         </div>
       </section>
 

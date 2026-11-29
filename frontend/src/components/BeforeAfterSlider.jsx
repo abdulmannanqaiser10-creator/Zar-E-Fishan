@@ -9,9 +9,11 @@ const BeforeAfterSlider = ({
   afterSrc,
   beforeAlt = 'Before',
   afterAlt = 'After',
-  illustrative = false,
+  orientation = 'landscape',
+  objectPosition = 'center',
 }) => {
   const [position, setPosition] = useState(50);
+  const [mode, setMode] = useState('slider');
   const trackRef = useRef(null);
   const dragging = useRef(false);
   const labelId = useId();
@@ -55,52 +57,105 @@ const BeforeAfterSlider = ({
     }
   };
 
+  const imgStyle = { objectPosition };
+
   return (
-    <div className="ba-slider">
-      <div
-        ref={trackRef}
-        className="ba-slider__track"
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-      >
-        <img className="ba-slider__img ba-slider__img--after" src={afterSrc} alt={afterAlt} draggable={false} />
-        <div
-          className="ba-slider__before-clip"
-          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+    <div className={`ba-slider ba-slider--${orientation}`}>
+      <div className="ba-slider__toggle" role="group" aria-label="Comparison view">
+        <button
+          type="button"
+          className={mode === 'slider' ? 'is-active' : ''}
+          onClick={() => setMode('slider')}
         >
-          <img className="ba-slider__img ba-slider__img--before" src={beforeSrc} alt={beforeAlt} draggable={false} />
-        </div>
-
-        <div className="ba-slider__handle" style={{ left: `${position}%` }} aria-hidden="true">
-          <span className="ba-slider__handle-line" />
-          <span className="ba-slider__handle-knob" />
-        </div>
-
-        <span className="ba-slider__badge ba-slider__badge--before">Before</span>
-        <span className="ba-slider__badge ba-slider__badge--after">After</span>
+          Slider
+        </button>
+        <button
+          type="button"
+          className={mode === 'before' ? 'is-active' : ''}
+          onClick={() => setMode('before')}
+        >
+          Before
+        </button>
+        <button
+          type="button"
+          className={mode === 'after' ? 'is-active' : ''}
+          onClick={() => setMode('after')}
+        >
+          After
+        </button>
       </div>
 
-      <label className="ba-slider__label" id={labelId} htmlFor={`${labelId}-range`}>
-        Compare before and after
-      </label>
-      <input
-        id={`${labelId}-range`}
-        className="ba-slider__range"
-        type="range"
-        min="0"
-        max="100"
-        value={position}
-        onChange={(e) => setPosition(Number(e.target.value))}
-        onKeyDown={onKeyDown}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(position)}
-        aria-labelledby={labelId}
-      />
-      {illustrative && (
-        <p className="ba-slider__note">Illustrative comparison for demonstration purposes.</p>
+      {mode !== 'slider' ? (
+        <div className="ba-slider__track ba-slider__track--static">
+          <img
+            className="ba-slider__img"
+            src={mode === 'before' ? beforeSrc : afterSrc}
+            alt={mode === 'before' ? beforeAlt : afterAlt}
+            style={imgStyle}
+          />
+          <span className={`ba-slider__badge ba-slider__badge--${mode === 'before' ? 'before' : 'after'}`}>
+            {mode === 'before' ? 'Before' : 'After'}
+          </span>
+        </div>
+      ) : (
+        <>
+          <div
+            ref={trackRef}
+            className="ba-slider__track"
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerUp}
+          >
+            <img
+              className="ba-slider__img ba-slider__img--after"
+              src={afterSrc}
+              alt={afterAlt}
+              draggable={false}
+              style={imgStyle}
+            />
+            <div
+              className="ba-slider__before-clip"
+              style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+            >
+              <img
+                className="ba-slider__img ba-slider__img--before"
+                src={beforeSrc}
+                alt=""
+                draggable={false}
+                style={imgStyle}
+              />
+            </div>
+
+            <div className="ba-slider__handle" style={{ left: `${position}%` }} aria-hidden="true">
+              <span className="ba-slider__handle-line" />
+              <span className="ba-slider__handle-knob" />
+            </div>
+
+            <span className="ba-slider__badge ba-slider__badge--before">Before</span>
+            <span className="ba-slider__badge ba-slider__badge--after">After</span>
+          </div>
+
+          <label className="ba-slider__label" id={labelId} htmlFor={`${labelId}-range`}>
+            Compare before and after
+          </label>
+          <input
+            id={`${labelId}-range`}
+            className="ba-slider__range"
+            type="range"
+            role="slider"
+            min="0"
+            max="100"
+            value={position}
+            onChange={(e) => setPosition(Number(e.target.value))}
+            onKeyDown={onKeyDown}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(position)}
+            aria-label="Before and after comparison"
+            aria-labelledby={labelId}
+          />
+        </>
       )}
     </div>
   );

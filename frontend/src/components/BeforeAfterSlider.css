@@ -4,6 +4,31 @@
   gap: 0.65rem;
 }
 
+.ba-slider__toggle {
+  display: none;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.ba-slider__toggle button {
+  border: 1px solid var(--color-border);
+  background: var(--color-ivory);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.ba-slider__toggle button.is-active {
+  background: var(--color-olive);
+  border-color: var(--color-olive);
+  color: var(--color-cream);
+}
+
 .ba-slider__track {
   position: relative;
   width: 100%;
@@ -15,6 +40,18 @@
   cursor: ew-resize;
   user-select: none;
   box-shadow: var(--shadow-card);
+}
+
+.ba-slider--portrait .ba-slider__track {
+  aspect-ratio: 3 / 4;
+  max-height: min(78vh, 720px);
+  margin-inline: auto;
+  max-width: 420px;
+}
+
+.ba-slider__track--static {
+  cursor: default;
+  touch-action: auto;
 }
 
 .ba-slider__img {
@@ -148,8 +185,16 @@
 }
 
 @media (max-width: 640px) {
+  .ba-slider__toggle {
+    display: flex;
+  }
+
   .ba-slider__track {
     aspect-ratio: 4 / 3;
+  }
+
+  .ba-slider--portrait .ba-slider__track {
+    aspect-ratio: 3 / 4;
   }
 
   .ba-slider__handle-knob {

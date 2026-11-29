@@ -71,7 +71,8 @@ const Footer = () => (
             className="footer__powered-link"
             aria-label="Powered by Lexcore Solutions (opens in a new tab)"
           >
-            Powered By Lexcore Solutions
+            <span className="footer__powered-prefix">Powered By</span>{' '}
+            <span className="footer__powered-brand">Lexcore Solutions</span>
           </a>
         </p>
         <div className="footer__legal">

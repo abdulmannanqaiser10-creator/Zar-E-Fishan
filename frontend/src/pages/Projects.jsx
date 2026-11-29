@@ -4,11 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import SEO from '../components/SEO';
 import ProjectModal from '../components/ProjectModal';
 import BeforeAfterSlider from '../components/BeforeAfterSlider';
-import {
-  projectCategories,
-  projects,
-  hasSampleProjects,
-} from '../data/projects';
+import { projectCategories, projects } from '../data/projects';
 import '../styles/projects.css';
 
 const Projects = () => {
@@ -36,7 +32,8 @@ const Projects = () => {
     <>
       <SEO
         title="Our Projects | ZAR-E-FISHAN INTERIORS"
-        description="Explore showcase interiors spanning flooring, wall panels, ceilings, wallpapers, blinds, woodwork and outdoor finishes."
+        description="Real Zar-e-Fishan interiors — wall panels, office fit-outs, ceilings, flooring and reception spaces."
+        image="/Projects/project6.jpg"
       />
 
       <section className="section projects-page">
@@ -51,7 +48,7 @@ const Projects = () => {
               Ideas Brought <em>to Life</em>
             </h1>
             <p className="section-subtitle">
-              A curated showcase of residential and commercial interior finishes.
+              Completed interiors and on-site work by Zar-e-Fishan Interiors.
             </p>
           </motion.div>
 
@@ -76,7 +73,8 @@ const Projects = () => {
                 <motion.article
                   layout
                   key={project.id}
-                  className="project-card"
+                  id={project.slug}
+                  className={`project-card ${project.orientation === 'portrait' ? 'project-card--portrait' : ''}`}
                   initial={reduceMotion ? false : { opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={reduceMotion ? undefined : { opacity: 0, scale: 0.98 }}
@@ -96,13 +94,11 @@ const Projects = () => {
                     <img
                       src={project.image}
                       alt={project.alt || project.title}
-                      width={900}
-                      height={560}
+                      width={project.orientation === 'portrait' ? 720 : 900}
+                      height={project.orientation === 'portrait' ? 900 : 560}
                       loading="lazy"
+                      style={{ objectPosition: project.objectPosition || 'center' }}
                     />
-                    {project.isSample && (
-                      <span className="demo-badge">Demo Project</span>
-                    )}
                   </div>
                   <div className="project-card__overlay">
                     <span>{project.category}</span>
@@ -116,13 +112,6 @@ const Projects = () => {
 
           {filtered.length === 0 && (
             <p className="projects-empty">No projects in this category yet.</p>
-          )}
-
-          {hasSampleProjects && (
-            <p className="sample-note">
-              Showcase projects are illustrative samples. Replace with verified project
-              photos from Zar-e-Fishan.
-            </p>
           )}
 
           <div className="section-cta">
@@ -140,7 +129,7 @@ const Projects = () => {
               <p className="section-label">Transformations</p>
               <h2 className="section-title">Before &amp; After</h2>
               <p className="section-subtitle">
-                Drag the slider to compare illustrative before and after views.
+                Drag the handle, or use the slider, to compare the original space with the finished interior.
               </p>
             </div>
 
@@ -150,16 +139,14 @@ const Projects = () => {
                   <div className="projects-compare__meta">
                     <h3>{project.title}</h3>
                     <p>{project.locationType}</p>
-                    {project.isSample && (
-                      <span className="demo-badge demo-badge--inline">Sample Showcase</span>
-                    )}
                   </div>
                   <BeforeAfterSlider
                     beforeSrc={project.beforeImage}
                     afterSrc={project.afterImage}
-                    beforeAlt={`${project.title} before`}
-                    afterAlt={`${project.title} after`}
-                    illustrative={project.isSample}
+                    beforeAlt={`${project.title} before renovation`}
+                    afterAlt={`${project.title} after renovation`}
+                    orientation={project.orientation}
+                    objectPosition={project.objectPosition}
                   />
                 </div>
               ))}

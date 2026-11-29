@@ -120,11 +120,19 @@
   }
 }
 
+.project-card--portrait .project-card__media {
+  aspect-ratio: 3 / 4;
+}
+
 .project-card__media {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
   min-height: 0;
+}
+
+.project-card__media img {
+  object-fit: cover;
 }
 
 .project-card__media img {

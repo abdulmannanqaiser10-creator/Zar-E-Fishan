@@ -14,6 +14,13 @@
   --color-border: rgba(201, 166, 107, 0.35);
   --color-shadow: rgba(37, 45, 23, 0.1);
 
+  /* Aliases used by footer and older CSS — map to the live olive/cream palette */
+  --color-sage: #303719;
+  --color-sage-dark: #252d17;
+  --color-bg: #f7f0e3;
+  --color-bg-alt: #fff9ee;
+  --color-card: #fff9ee;
+
   --font-display: 'Cormorant Garamond', Georgia, serif;
   --font-body: 'Montserrat', system-ui, sans-serif;
   --font-script: 'Great Vibes', cursive;
