@@ -1,31 +1,70 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SEO from '../components/SEO';
 import { site } from '../data/site';
+import {
+  services,
+  budgetOptions,
+  GENERAL_ENQUIRY,
+  getServiceBySlug,
+} from '../data/services';
 import '../styles/contact.css';
 
 const initialForm = {
   name: '',
   phone: '',
+  service: '',
+  budget: '',
   message: '',
+  website: '', // honeypot
 };
 
 const Contact = () => {
+  const [searchParams] = useSearchParams();
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ type: '', message: '' });
+  const [submitting, setSubmitting] = useState(false);
+
+  const serviceOptions = useMemo(
+    () => [...services.map((s) => s.title), GENERAL_ENQUIRY],
+    []
+  );
+
+  useEffect(() => {
+    const slug = searchParams.get('service');
+    if (!slug) return;
+    if (slug === 'general') {
+      setForm((prev) => ({ ...prev, service: GENERAL_ENQUIRY }));
+      return;
+    }
+    const match = getServiceBySlug(slug);
+    if (match) {
+      setForm((prev) => ({ ...prev, service: match.title }));
+    }
+  }, [searchParams]);
 
   const validate = () => {
     const next = {};
     if (!form.name.trim()) next.name = 'Name is required';
+    else if (form.name.trim().length > 100) next.name = 'Name is too long';
+
     if (!form.phone.trim()) next.phone = 'Phone is required';
-    else if (!/^[\d\s+\-()]{7,20}$/.test(form.phone.trim())) {
+    else if (!/^(\+?\d[\d\s\-()]{6,18}\d)$/.test(form.phone.trim())) {
       next.phone = 'Enter a valid phone number';
     }
+
+    if (!form.service) next.service = 'Please select a service';
+    if (!form.budget) next.budget = 'Please select a budget range';
+
     if (!form.message.trim()) next.message = 'Message is required';
     else if (form.message.trim().length < 10) {
       next.message = 'Message must be at least 10 characters';
+    } else if (form.message.trim().length > 2000) {
+      next.message = 'Message must be under 2000 characters';
     }
+
     setErrors(next);
     return Object.keys(next).length === 0;
   };
@@ -39,13 +78,21 @@ const Contact = () => {
   const onSubmit = (e) => {
     e.preventDefault();
     setStatus({ type: '', message: '' });
+
+    // Honeypot — silently ignore bots
+    if (form.website) return;
+
     if (!validate()) return;
+
+    setSubmitting(true);
 
     const text = [
       'Hello Zar-e-Fishan Interiors,',
       '',
       `Name: ${form.name.trim()}`,
       `Phone: ${form.phone.trim()}`,
+      `Service: ${form.service}`,
+      `Budget: ${form.budget}`,
       '',
       'Message:',
       form.message.trim(),
@@ -56,9 +103,10 @@ const Contact = () => {
 
     setStatus({
       type: 'success',
-      message: 'Opening WhatsApp with your message…',
+      message: 'Opening WhatsApp with your enquiry…',
     });
-    setForm(initialForm);
+    setForm({ ...initialForm, service: '', budget: '' });
+    setSubmitting(false);
   };
 
   return (
@@ -71,8 +119,7 @@ const Contact = () => {
       <section
         className="contact-page"
         style={{
-          '--contact-image':
-            "url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1800&q=80')",
+          '--contact-image': "url('/images/home/contact-hero.jpg')",
         }}
       >
         <div className="container contact-page__grid">
@@ -145,31 +192,95 @@ const Contact = () => {
           >
             <h2>Send a Message</h2>
 
-            <div className="form-field">
-              <label htmlFor="name">Name</label>
-              <input
-                id="name"
-                name="name"
-                value={form.name}
-                onChange={onChange}
-                placeholder="Your full name"
-                autoComplete="name"
-              />
-              {errors.name && <span className="field-error">{errors.name}</span>}
+            <div className="contact-card__row">
+              <div className="form-field">
+                <label htmlFor="name">Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  value={form.name}
+                  onChange={onChange}
+                  placeholder="Your full name"
+                  autoComplete="name"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'name-error' : undefined}
+                />
+                {errors.name && (
+                  <span id="name-error" className="field-error">
+                    {errors.name}
+                  </span>
+                )}
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="phone">Phone</label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={onChange}
+                  placeholder="03XX-XXXXXXX"
+                  autoComplete="tel"
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? 'phone-error' : undefined}
+                />
+                {errors.phone && (
+                  <span id="phone-error" className="field-error">
+                    {errors.phone}
+                  </span>
+                )}
+              </div>
             </div>
 
-            <div className="form-field">
-              <label htmlFor="phone">Phone</label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                value={form.phone}
-                onChange={onChange}
-                placeholder="03XX-XXXXXXX"
-                autoComplete="tel"
-              />
-              {errors.phone && <span className="field-error">{errors.phone}</span>}
+            <div className="contact-card__row">
+              <div className="form-field">
+                <label htmlFor="service">Service</label>
+                <select
+                  id="service"
+                  name="service"
+                  value={form.service}
+                  onChange={onChange}
+                  aria-invalid={Boolean(errors.service)}
+                  aria-describedby={errors.service ? 'service-error' : undefined}
+                >
+                  <option value="">Select a service</option>
+                  {serviceOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                {errors.service && (
+                  <span id="service-error" className="field-error">
+                    {errors.service}
+                  </span>
+                )}
+              </div>
+
+              <div className="form-field">
+                <label htmlFor="budget">Budget (PKR)</label>
+                <select
+                  id="budget"
+                  name="budget"
+                  value={form.budget}
+                  onChange={onChange}
+                  aria-invalid={Boolean(errors.budget)}
+                  aria-describedby={errors.budget ? 'budget-error' : undefined}
+                >
+                  <option value="">Select a budget range</option>
+                  {budgetOptions.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                {errors.budget && (
+                  <span id="budget-error" className="field-error">
+                    {errors.budget}
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="form-field">
@@ -180,8 +291,27 @@ const Contact = () => {
                 value={form.message}
                 onChange={onChange}
                 placeholder="Tell us about your space and vision..."
+                aria-invalid={Boolean(errors.message)}
+                aria-describedby={errors.message ? 'message-error' : undefined}
               />
-              {errors.message && <span className="field-error">{errors.message}</span>}
+              {errors.message && (
+                <span id="message-error" className="field-error">
+                  {errors.message}
+                </span>
+              )}
+            </div>
+
+            {/* Honeypot — hidden from users */}
+            <div className="hp-field" aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input
+                id="website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={form.website}
+                onChange={onChange}
+              />
             </div>
 
             {status.message && (
@@ -190,8 +320,12 @@ const Contact = () => {
               </div>
             )}
 
-            <button type="submit" className="btn btn-primary contact-card__submit">
-              Send Message
+            <button
+              type="submit"
+              className="btn btn-primary contact-card__submit"
+              disabled={submitting}
+            >
+              {submitting ? 'Sending…' : 'Send Message'}
             </button>
           </motion.form>
         </div>

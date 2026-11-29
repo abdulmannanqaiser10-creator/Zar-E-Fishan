@@ -234,3 +234,127 @@
     grid-template-columns: 1fr;
   }
 }
+
+.blog-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.blog-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(37, 45, 23, 0.78);
+  color: var(--color-cream);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blog-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  color: var(--color-text-muted);
+  margin-bottom: 0.45rem;
+}
+
+.blog-card__meta time {
+  display: inline;
+  margin: 0;
+}
+
+.blog-card__excerpt {
+  color: var(--color-text-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  margin-bottom: 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.blog-detail-content h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.85rem);
+  font-weight: 500;
+  margin: 1.75rem 0 0.75rem;
+  color: var(--color-heading);
+}
+
+.blog-detail-content h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.55rem;
+  color: var(--color-heading);
+}
+
+.blog-detail-content ul {
+  margin: 0.5rem 0 1rem 1.15rem;
+  list-style: disc;
+  color: var(--color-text);
+}
+
+.blog-detail-content li {
+  margin-bottom: 0.4rem;
+  line-height: 1.65;
+}
+
+.blog-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.blog-pager__link {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-ivory);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.blog-pager__link:hover {
+  border-color: var(--color-gold);
+  background: var(--color-cream);
+}
+
+.blog-pager__link span {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.blog-pager__link strong {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-heading);
+  line-height: 1.35;
+}
+
+.blog-pager__link--next {
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .blog-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-pager__link--next {
+    text-align: left;
+  }
+}

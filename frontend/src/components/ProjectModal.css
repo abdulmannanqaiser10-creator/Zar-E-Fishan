@@ -106,3 +106,38 @@
     grid-template-columns: 1fr;
   }
 }
+
+.project-modal__media {
+  position: relative;
+}
+
+.project-modal__facts {
+  display: grid;
+  gap: 0.65rem;
+  margin: 1.15rem 0 1.35rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background: rgba(201, 166, 107, 0.08);
+  border: 1px solid var(--color-border);
+}
+
+.project-modal__facts li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.project-modal__facts strong {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.project-modal__facts span {
+  font-size: 0.9rem;
+  color: var(--color-text);
+}
+
+.project-modal__compare-wrap {
+  margin: 1.25rem 0 1.5rem;
+}

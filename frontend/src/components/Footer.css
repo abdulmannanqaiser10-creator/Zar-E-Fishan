@@ -98,15 +98,23 @@
   font-size: 0.78rem;
 }
 
-.footer__powered a {
+.footer__powered-link {
   color: var(--color-white);
   text-decoration: underline;
   text-underline-offset: 0.18em;
   font-weight: 500;
+  transition: color var(--transition), opacity var(--transition);
 }
 
-.footer__powered a:hover {
-  opacity: 0.88;
+.footer__powered-link:hover {
+  color: var(--color-gold-light);
+  opacity: 1;
+}
+
+.footer__powered-link:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .footer__legal {

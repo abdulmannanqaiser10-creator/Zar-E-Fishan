@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
+import BeforeAfterSlider from './BeforeAfterSlider';
 import './ProjectModal.css';
 
 const ProjectModal = ({ project, onClose }) => {
@@ -20,10 +22,6 @@ const ProjectModal = ({ project, onClose }) => {
     project?.beforeImage &&
     project?.afterImage &&
     project.beforeImage !== project.afterImage;
-
-  const gallery = (project?.gallery || []).filter(
-    (src, index, list) => src && list.indexOf(src) === index
-  );
 
   return (
     <AnimatePresence>
@@ -51,39 +49,64 @@ const ProjectModal = ({ project, onClose }) => {
             </button>
 
             <div className="project-modal__media">
-              <img src={project.image} alt={project.title} loading="lazy" />
+              <img
+                src={project.image}
+                alt={project.alt || project.title}
+                loading="lazy"
+              />
+              {project.isSample && (
+                <span className="demo-badge">Demo Project</span>
+              )}
             </div>
 
             <div className="project-modal__body">
               <p className="section-label">{project.category}</p>
               <h2 id="project-modal-title">{project.title}</h2>
-              <p className="project-modal__meta">
-                {project.location} · {project.year}
-              </p>
+              <p className="project-modal__meta">{project.locationType}</p>
               <p>{project.description}</p>
 
+              <ul className="project-modal__facts">
+                {project.servicesUsed?.length > 0 && (
+                  <li>
+                    <strong>Services</strong>
+                    <span>{project.servicesUsed.join(', ')}</span>
+                  </li>
+                )}
+                {project.scope && (
+                  <li>
+                    <strong>Scope</strong>
+                    <span>{project.scope}</span>
+                  </li>
+                )}
+                {project.area && (
+                  <li>
+                    <strong>Area</strong>
+                    <span>{project.area}</span>
+                  </li>
+                )}
+                {project.duration && (
+                  <li>
+                    <strong>Duration</strong>
+                    <span>{project.duration}</span>
+                  </li>
+                )}
+              </ul>
+
               {hasCompare && (
-                <div className="project-modal__compare">
-                  <div>
-                    <span>Before</span>
-                    <img src={project.beforeImage} alt={`${project.title} before`} loading="lazy" />
-                  </div>
-                  <div>
-                    <span>After</span>
-                    <img src={project.afterImage} alt={`${project.title} after`} loading="lazy" />
-                  </div>
+                <div className="project-modal__compare-wrap">
+                  <BeforeAfterSlider
+                    beforeSrc={project.beforeImage}
+                    afterSrc={project.afterImage}
+                    beforeAlt={`${project.title} before`}
+                    afterAlt={`${project.title} after`}
+                    illustrative={project.isSample}
+                  />
                 </div>
               )}
 
-              {!hasCompare && gallery.length > 1 && (
-                <div className="project-modal__gallery">
-                  {gallery
-                    .filter((src) => src !== project.image)
-                    .map((src) => (
-                      <img key={src} src={src} alt={`${project.title} detail`} loading="lazy" />
-                    ))}
-                </div>
-              )}
+              <Link to="/contact" className="btn btn-primary" onClick={onClose}>
+                Enquire About a Similar Project →
+              </Link>
             </div>
           </motion.div>
         </motion.div>

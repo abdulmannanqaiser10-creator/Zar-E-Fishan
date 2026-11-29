@@ -87,8 +87,10 @@ const About = () => (
           transition={{ delay: 0.08 }}
         >
           <img
-            src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80"
-            alt="Luxury armchair in a calm interior"
+            src="/images/home/about-hero.jpg"
+            alt="Calm luxury living space with soft seating"
+            width={1000}
+            height={800}
             loading="eager"
           />
         </motion.div>
@@ -99,8 +101,10 @@ const About = () => (
       <div className="container about-philosophy__grid">
         <motion.div className="about-philosophy__media" {...fadeUp}>
           <img
-            src="https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1200&q=80"
+            src="/images/home/about-philosophy.jpg"
             alt="Elegant dining room interior"
+            width={1200}
+            height={900}
             loading="lazy"
           />
         </motion.div>
@@ -135,13 +139,15 @@ const About = () => (
       </div>
     </section>
 
-    <section className="section" id="founder">
-      <div className="container">
+    <section className="section about-founder" id="founder">
+      <div className="container about-founder__wrap">
         <motion.div className="founder-block" {...fadeUp}>
           <div className="founder-block__image">
             <img
               src={founderImage}
               alt="Ibad Imran Memon, Founder and Director of Zar-e-Fishan Interiors"
+              width={720}
+              height={900}
               loading="lazy"
             />
           </div>

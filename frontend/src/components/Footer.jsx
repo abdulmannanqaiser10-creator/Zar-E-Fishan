@@ -64,13 +64,14 @@ const Footer = () => (
       <div className="container footer__bottom-inner">
         <p>© 2026 Zar-E-Fishan Interiors. All Rights Reserved.</p>
         <p className="footer__powered">
-          Powered By{' '}
           <a
             href="https://lexcoresolution.com"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            className="footer__powered-link"
+            aria-label="Powered by Lexcore Solutions (opens in a new tab)"
           >
-            Lexcore Solutions
+            Powered By Lexcore Solutions
           </a>
         </p>
         <div className="footer__legal">

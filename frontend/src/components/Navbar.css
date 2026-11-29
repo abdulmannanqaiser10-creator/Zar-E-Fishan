@@ -91,6 +91,8 @@
   display: grid;
   gap: 0.15rem;
   z-index: 20;
+  max-height: min(70vh, 420px);
+  overflow-y: auto;
 }
 
 .navbar__menu-link {
