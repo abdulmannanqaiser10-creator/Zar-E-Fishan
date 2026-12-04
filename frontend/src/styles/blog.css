@@ -130,6 +130,23 @@
   justify-self: end;
 }
 
+.blog-back-link {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-olive-dark);
+  transition: color var(--transition);
+}
+
+.blog-back-link:hover,
+.blog-back-link:focus-visible {
+  color: var(--color-gold);
+  outline: none;
+}
+
 .blog-detail-layout {
   display: grid;
   grid-template-columns: 1.4fr 0.75fr;

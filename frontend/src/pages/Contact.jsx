@@ -34,14 +34,25 @@ const Contact = () => {
 
   useEffect(() => {
     const slug = searchParams.get('service');
-    if (!slug) return;
+    const product = searchParams.get('product');
+
     if (slug === 'general') {
       setForm((prev) => ({ ...prev, service: GENERAL_ENQUIRY }));
-      return;
+    } else if (slug) {
+      const match = getServiceBySlug(slug);
+      if (match) {
+        setForm((prev) => ({ ...prev, service: match.title }));
+      }
     }
-    const match = getServiceBySlug(slug);
-    if (match) {
-      setForm((prev) => ({ ...prev, service: match.title }));
+
+    if (product) {
+      setForm((prev) => ({
+        ...prev,
+        service: prev.service || GENERAL_ENQUIRY,
+        message: prev.message.trim()
+          ? prev.message
+          : `I am interested in: ${product}. Please share availability and details.`,
+      }));
     }
   }, [searchParams]);
 

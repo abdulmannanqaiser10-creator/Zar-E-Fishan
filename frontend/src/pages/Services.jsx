@@ -18,7 +18,7 @@ const Services = () => {
     <>
       <SEO
         title="Our Services | ZAR-E-FISHAN INTERIORS"
-        description="PVC and WPC wall panels, vinyl, wood and SPC flooring, wallpapers, blinds, false ceilings, UV marble sheets, artificial grass, custom wood works and home décor in Karachi."
+        description="Custom residential interiors, office and retail design, materials sourcing, space planning, project management and post-completion support from Zar-e-Fishan Interiors, Karachi."
       />
 
       <section className="section services-hero">
@@ -30,12 +30,11 @@ const Services = () => {
           >
             <p className="section-label">Services</p>
             <h1>
-              Premium Interior Solutions <em>for Every Space</em>
+              Design Support <em>from Concept to Handover</em>
             </h1>
             <p>
-              From wall panels and flooring to blinds, ceilings and finishing décor —
-              Zar-e-Fishan Interiors delivers materials and craftsmanship suited to
-              Karachi homes and workplaces.
+              Zar-e-Fishan Interiors guides residential and commercial projects with clear
+              planning, premium materials and professional project care at every stage.
             </p>
             <Link to="/contact" className="btn btn-primary">
               Request a Quote →
@@ -48,8 +47,8 @@ const Services = () => {
             transition={{ delay: reduceMotion ? 0 : 0.08 }}
           >
             <img
-              src="/images/services/pvc-wpc-wall-panels.jpg"
-              alt="Premium interior wall panel installation"
+              src="/images/services/residential-interiors.jpg"
+              alt="Premium residential interior designed by Zar-e-Fishan"
               width={1000}
               height={750}
               loading="eager"
@@ -62,9 +61,9 @@ const Services = () => {
         <div className="container">
           <div className="section-head section-head--center">
             <p className="section-label">What We Offer</p>
-            <h2 className="section-title">Twelve Focused Services</h2>
+            <h2 className="section-title">Six Focused Services</h2>
             <p className="section-subtitle">
-              Clear options, practical finishes and professional installation guidance.
+              Clear support from first consultation through materials, execution and aftercare.
             </p>
           </div>
 

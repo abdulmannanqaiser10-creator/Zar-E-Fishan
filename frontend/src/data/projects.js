@@ -18,13 +18,11 @@ export const projects = [
     location: '',
     area: '',
     duration: '',
-    image: `${IMG}/project1after.png`,
+    image: `${IMG}/project1after.jpg`,
     alt: 'Finished executive office cabin with wood wall panels, slatted ceiling and desk',
     objectPosition: 'center top',
     orientation: 'portrait',
-    beforeImage: `${IMG}/project1before.png`,
-    afterImage: `${IMG}/project1after.png`,
-    gallery: [`${IMG}/project1after.png`, `${IMG}/project1before.png`],
+    gallery: [`${IMG}/project1after.jpg`],
     featured: true,
   },
   {
@@ -40,13 +38,11 @@ export const projects = [
     location: '',
     area: '',
     duration: '',
-    image: `${IMG}/project2after.png`,
+    image: `${IMG}/project2after.jpg`,
     alt: 'Completed open-plan office with workstations, blinds and ceiling grid',
     objectPosition: 'center top',
     orientation: 'portrait',
-    beforeImage: `${IMG}/project2before.png`,
-    afterImage: `${IMG}/project2after.png`,
-    gallery: [`${IMG}/project2after.png`, `${IMG}/project2before.png`],
+    gallery: [`${IMG}/project2after.jpg`],
     featured: true,
   },
   {
@@ -62,13 +58,11 @@ export const projects = [
     location: '',
     area: '',
     duration: '',
-    image: `${IMG}/image.png`,
+    image: `${IMG}/image.jpg`,
     alt: 'Commercial showroom with vertical wood slat wall, posters and marble-look floor',
     objectPosition: 'center top',
     orientation: 'portrait',
-    beforeImage: null,
-    afterImage: null,
-    gallery: [`${IMG}/image.png`],
+    gallery: [`${IMG}/image.jpg`],
     featured: true,
   },
   {
@@ -84,13 +78,11 @@ export const projects = [
     location: '',
     area: '',
     duration: '',
-    image: `${IMG}/project0.png`,
+    image: `${IMG}/project0.jpg`,
     alt: 'Office cabin with wood slat wall, white desk storage and marble-look floor',
     objectPosition: 'center top',
     orientation: 'portrait',
-    beforeImage: null,
-    afterImage: null,
-    gallery: [`${IMG}/project0.png`, `${IMG}/projects.png`],
+    gallery: [`${IMG}/project0.jpg`, `${IMG}/projects.jpg`],
     featured: false,
   },
   {
@@ -110,8 +102,6 @@ export const projects = [
     alt: 'Corporate reception with timber backdrop, ribbed desk and geometric wall tiles',
     objectPosition: 'center',
     orientation: 'landscape',
-    beforeImage: null,
-    afterImage: null,
     gallery: [`${IMG}/project6.jpg`, `${IMG}/project10.jpg`],
     featured: true,
   },
@@ -132,8 +122,6 @@ export const projects = [
     alt: 'Glass-walled executive cabin with wood-look flooring and linear ceiling light',
     objectPosition: 'center top',
     orientation: 'portrait',
-    beforeImage: null,
-    afterImage: null,
     gallery: [`${IMG}/project7.jpg`],
     featured: true,
   },
@@ -154,8 +142,6 @@ export const projects = [
     alt: 'Boardroom with cove-lit ceiling, marble table and window planter',
     objectPosition: 'center',
     orientation: 'landscape',
-    beforeImage: null,
-    afterImage: null,
     gallery: [`${IMG}/project9.jpg`, `${IMG}/project8.jpg`],
     featured: true,
   },
@@ -176,8 +162,6 @@ export const projects = [
     alt: 'Curved wood-look slat cladding along a commercial window bay',
     objectPosition: 'center',
     orientation: 'landscape',
-    beforeImage: null,
-    afterImage: null,
     gallery: [`${IMG}/project4.jpg`],
     featured: false,
   },
@@ -198,12 +182,30 @@ export const projects = [
     alt: 'Team installing a gypsum false ceiling in a commercial interior',
     objectPosition: 'center',
     orientation: 'landscape',
-    beforeImage: null,
-    afterImage: null,
     gallery: [`${IMG}/project3.jpg`, `${IMG}/project5.jpg`],
     featured: false,
   },
 ];
+
+/** Flat gallery for the Projects page (unique images, finished work only). */
+export const projectGallery = (() => {
+  const seen = new Set();
+  const items = [];
+  projects.forEach((project) => {
+    const sources = [project.image, ...(project.gallery || [])];
+    sources.forEach((src) => {
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      items.push({
+        id: `${project.id}-${items.length}`,
+        src,
+        alt: project.alt || project.title,
+        title: project.title,
+      });
+    });
+  });
+  return items;
+})();
 
 export const projectCategories = [
   'All',

@@ -61,6 +61,7 @@ const BlogDetail = () => {
             <h1>{blog.title}</h1>
             <p>
               {blog.dateLabel || blog.date} · {blog.readTime}
+              {blog.author ? ` · By ${blog.author}` : ''}
             </p>
           </motion.div>
         </div>
@@ -69,6 +70,9 @@ const BlogDetail = () => {
       <section className="section">
         <div className="container blog-detail-layout">
           <article className="blog-detail-content">
+            <Link to="/blog" className="blog-back-link">
+              ← Back to Blog
+            </Link>
             {blog.content.map((block, i) => renderBlock(block, i))}
 
             <div className="blog-detail-cta">

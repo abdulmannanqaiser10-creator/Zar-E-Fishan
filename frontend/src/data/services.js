@@ -1,115 +1,61 @@
 /**
- * Single source of truth for all Zar-e-Fishan services.
- * Used by Services page, Contact form dropdown, Navbar, Footer and Home sections.
+ * Single source of truth for Zar-e-Fishan service offerings.
+ * Used by Services page, Contact form, Navbar dropdown and Home sections.
  */
 export const services = [
   {
-    id: 'pvc-wpc-wall-panels',
-    slug: 'pvc-wpc-wall-panels',
-    title: 'PVC / WPC Wall Panels',
+    id: 'custom-residential-interiors',
+    slug: 'custom-residential-interiors',
+    title: 'Custom Residential Interiors',
     shortDescription:
-      'Durable PVC and WPC wall panels that deliver a polished feature-wall look with moisture resistance and easy upkeep. Ideal for living rooms, bedrooms, offices and commercial interiors across Karachi.',
-    image: '/images/services/pvc-wpc-wall-panels.jpg',
-    alt: 'Modern living room with textured PVC and WPC wall panel feature wall',
+      'Thoughtfully designed homes with refined finishes, balanced layouts and lasting comfort for everyday living in Karachi.',
+    image: '/images/services/residential-interiors.jpg',
+    alt: 'Elegant residential living room with premium interior finishes',
   },
   {
-    id: 'vinyl-flooring',
-    slug: 'vinyl-flooring',
-    title: 'Vinyl Flooring',
+    id: 'office-retail-interior-design',
+    slug: 'office-retail-interior-design',
+    title: 'Office & Retail Interior Design',
     shortDescription:
-      'Comfortable, water-resistant vinyl flooring with realistic wood and stone looks. A practical choice for busy homes and offices that need durability, quiet underfoot feel and simple maintenance.',
-    image: '/images/services/vinyl-flooring.jpg',
-    alt: 'Elegant room with premium vinyl plank flooring',
+      'Professional workplaces and retail spaces that express brand clarity, improve flow and create a polished first impression.',
+    image: '/images/services/office-retail.jpg',
+    alt: 'Modern commercial office interior with wood paneling and clean furniture',
   },
   {
-    id: 'wood-flooring',
-    slug: 'wood-flooring',
-    title: 'Wood Flooring',
+    id: 'premium-materials-sourcing',
+    slug: 'premium-materials-sourcing',
+    title: 'Premium Materials Sourcing',
     shortDescription:
-      'Warm, natural wood flooring that brings lasting character to living spaces. Selected for grain, finish and longevity so your floors feel refined under daily use.',
-    image: '/images/services/wood-flooring.jpg',
-    alt: 'Natural hardwood flooring in a bright residential interior',
+      'Careful selection of wall panels, flooring, blinds, ceilings and décor materials chosen for quality, durability and visual harmony.',
+    image: '/images/services/materials-sourcing.jpg',
+    alt: 'Premium interior materials and finishes samples for a renovation project',
   },
   {
-    id: 'spc-flooring',
-    slug: 'spc-flooring',
-    title: 'SPC Flooring',
+    id: 'efficient-space-planning',
+    slug: 'efficient-space-planning',
+    title: 'Efficient Space Planning',
     shortDescription:
-      'Stone-plastic composite flooring built for high-traffic areas. Stable, waterproof and scratch-resistant — suited to kitchens, corridors, shops and family homes.',
-    image: '/images/services/spc-flooring.jpg',
-    alt: 'SPC vinyl plank flooring installed in a contemporary home',
+      'Practical spatial planning that improves circulation, light and usability so every room works as well as it looks.',
+    image: '/images/services/space-planning.jpg',
+    alt: 'Open-plan interior showing clear circulation and balanced furniture layout',
   },
   {
-    id: 'wallpapers',
-    slug: 'wallpapers',
-    title: 'Wallpapers',
+    id: 'streamlined-project-management',
+    slug: 'streamlined-project-management',
+    title: 'Streamlined Project Management',
     shortDescription:
-      'Premium wallpapers in textures, patterns and calm neutrals that transform plain walls into finished interiors. We help match scale, colour and finish to each room’s light and furniture.',
-    image: '/images/services/wallpapers.jpg',
-    alt: 'Stylish bedroom wall finished with designer wallpaper',
+      'Coordinated timelines, clear communication and on-site supervision to keep your interior project organised from start to finish.',
+    image: '/images/services/project-management.jpg',
+    alt: 'Interior renovation project in progress with professional workmanship',
   },
   {
-    id: 'customised-picture-wallpapers',
-    slug: 'customised-picture-wallpapers',
-    title: 'Customised Picture Wallpapers',
+    id: 'post-completion-support',
+    slug: 'post-completion-support',
+    title: 'Post-Completion Support',
     shortDescription:
-      'Bespoke mural and picture wallpapers printed to your space and design brief. Create statement walls for lounges, kids’ rooms, receptions and retail with crisp detailing and professional installation.',
-    image: '/images/services/customised-picture-wallpapers.jpg',
-    alt: 'Custom mural wallpaper feature wall in a modern interior',
-  },
-  {
-    id: 'window-blinds',
-    slug: 'window-blinds',
-    title: 'Window Blinds',
-    shortDescription:
-      'Roller, zebra, vertical and blackout blinds tailored for light control, privacy and a clean window line. Fabrics and mechanisms chosen for Pakistani climate and everyday use.',
-    image: '/images/services/window-blinds.jpg',
-    alt: 'Living room windows dressed with modern roller blinds',
-  },
-  {
-    id: 'pop-gypsum-false-ceiling',
-    slug: 'pop-gypsum-false-ceiling',
-    title: 'POP / Gypsum False Ceiling',
-    shortDescription:
-      'POP and gypsum false ceilings with cove lighting, recessed profiles and clean geometry. Improve acoustics, hide services and give rooms a finished architectural ceiling.',
-    image: '/images/services/pop-gypsum-false-ceiling.jpg',
-    alt: 'Gypsum false ceiling with cove lighting in a luxury lounge',
-  },
-  {
-    id: 'uv-marble-sheets',
-    slug: 'uv-marble-sheets',
-    title: 'UV Marble Sheets',
-    shortDescription:
-      'UV marble sheets that deliver a luxurious marble look with lighter weight and easier installation than natural stone. Suitable for accent walls, bathrooms, kitchens and reception areas.',
-    image: '/images/services/uv-marble-sheets.jpg',
-    alt: 'Interior accent wall clad in UV marble sheet panels',
-  },
-  {
-    id: 'artificial-grass',
-    slug: 'artificial-grass',
-    title: 'Artificial Grass',
-    shortDescription:
-      'Realistic artificial grass for balconies, terraces, kids’ play areas and outdoor lounges. Soft underfoot, low maintenance and green year-round without constant watering.',
-    image: '/images/services/artificial-grass.jpg',
-    alt: 'Balcony terrace finished with lush artificial grass',
-  },
-  {
-    id: 'customised-wood-works',
-    slug: 'customised-wood-works',
-    title: 'Customised Wood Works',
-    shortDescription:
-      'Made-to-measure wood works including wall cladding, shelving, TV units, partitions and joinery details. Designed to fit your layout and finish palette with precise craftsmanship.',
-    image: '/images/services/customised-wood-works.jpg',
-    alt: 'Custom wooden TV wall unit and shelving in a living room',
-  },
-  {
-    id: 'home-decor',
-    slug: 'home-decor',
-    title: 'Home Decor',
-    shortDescription:
-      'Curated finishing touches — mirrors, décor accents, soft furnishings and styling — that complete your interior after construction. Balanced selections that feel personal, not cluttered.',
-    image: '/images/services/home-decor.jpg',
-    alt: 'Styled living room with premium home décor accessories',
+      'After handover we remain available for guidance, finishing touches and practical support so your space continues to feel complete.',
+    image: '/images/services/post-support.jpg',
+    alt: 'Finished stylish interior ready for client handover and aftercare',
   },
 ];
 
@@ -127,3 +73,48 @@ export const GENERAL_ENQUIRY = 'Not sure yet / General enquiry';
 
 export const getServiceBySlug = (slug) =>
   services.find((s) => s.slug === slug) || null;
+
+export const howWeWorkSteps = [
+  {
+    id: 1,
+    number: '01',
+    title: 'Initial Consultation',
+    text: "Understand the client's requirements, preferences, budget, and vision.",
+    icon: 'consult',
+  },
+  {
+    id: 2,
+    number: '02',
+    title: 'Design & Planning',
+    text: 'Develop interior concepts, design ideas, and space-planning solutions.',
+    icon: 'design',
+  },
+  {
+    id: 3,
+    number: '03',
+    title: 'Material Selection',
+    text: 'Select premium-quality materials, finishes, and products.',
+    icon: 'materials',
+  },
+  {
+    id: 4,
+    number: '04',
+    title: 'Project Execution',
+    text: 'Manage the project professionally and ensure quality workmanship.',
+    icon: 'execute',
+  },
+  {
+    id: 5,
+    number: '05',
+    title: 'Final Inspection & Handover',
+    text: 'Review the completed project and deliver the final result.',
+    icon: 'handover',
+  },
+  {
+    id: 6,
+    number: '06',
+    title: 'After-Sales Support',
+    text: 'Provide post-completion assistance and customer support.',
+    icon: 'support',
+  },
+];

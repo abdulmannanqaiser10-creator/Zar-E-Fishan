@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import SEO from '../components/SEO';
 import HeroVideo from '../components/HeroVideo';
 import { homeServiceCards, iconBarServices } from '../data/site';
+import { howWeWorkSteps } from '../data/services';
 import { featuredProjects } from '../data/projects';
 import { testimonials, hasSampleTestimonials } from '../data/testimonials';
 import '../styles/home.css';
@@ -142,7 +143,7 @@ const Home = () => {
             {iconBarServices.map((item) => (
               <Link
                 key={item.id}
-                to={`/services#${item.hash}`}
+                to={`/products#${item.hash}`}
                 className="icon-bar__item"
               >
                 <span className="icon-bar__icon">
@@ -160,8 +161,10 @@ const Home = () => {
           <motion.div className="section-head section-head--row" {...fadeUp}>
             <div>
               <p className="section-label">Our Services</p>
-              <h2 className="section-title">Premium Interior Solutions</h2>
-              <p className="section-subtitle">For a Stylish & Comfortable Living</p>
+              <h2 className="section-title">Design Support That Delivers</h2>
+              <p className="section-subtitle">
+                From consultation and planning to materials, execution and aftercare.
+              </p>
             </div>
             <Link to="/services" className="btn btn-secondary">
               View All Services →
@@ -246,6 +249,33 @@ const Home = () => {
               Learn More →
             </Link>
           </motion.div>
+        </div>
+      </section>
+
+      <section className="section how-we-work">
+        <div className="container">
+          <motion.div className="section-head section-head--center" {...fadeUp}>
+            <p className="section-label">Process</p>
+            <h2 className="section-title">How We Work</h2>
+            <p className="section-subtitle">
+              A clear path from first conversation to completed interiors and ongoing support.
+            </p>
+          </motion.div>
+
+          <div className="how-we-work__grid">
+            {howWeWorkSteps.map((step, i) => (
+              <motion.article
+                key={step.id}
+                className="how-step"
+                {...fadeUp}
+                transition={{ ...fadeUp.transition, delay: reduceMotion ? 0 : i * 0.05 }}
+              >
+                <span className="how-step__number">{step.number}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </section>
 

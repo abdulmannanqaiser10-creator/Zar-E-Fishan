@@ -103,14 +103,14 @@ export const designServices = [
   },
 ];
 
-/** Homepage icon bar — highlights from shared services catalogue */
+/** Homepage icon bar — product category shortcuts */
 export const iconBarServices = [
-  { id: 'pvc-wpc-wall-panels', label: 'Wall Panels', icon: 'panels', hash: 'pvc-wpc-wall-panels' },
-  { id: 'vinyl-flooring', label: 'Vinyl Flooring', icon: 'vinyl', hash: 'vinyl-flooring' },
+  { id: 'wall-decor', label: 'Wall Decor', icon: 'panels', hash: 'wall-decor' },
+  { id: 'flooring', label: 'Flooring', icon: 'vinyl', hash: 'flooring' },
   { id: 'window-blinds', label: 'Window Blinds', icon: 'blinds', hash: 'window-blinds' },
-  { id: 'customised-wood-works', label: 'Wood Works', icon: 'wood', hash: 'customised-wood-works' },
-  { id: 'pop-gypsum-false-ceiling', label: 'False Ceiling', icon: 'ceiling', hash: 'pop-gypsum-false-ceiling' },
-  { id: 'wallpapers', label: 'Wallpapers', icon: 'wallpaper', hash: 'wallpapers' },
+  { id: 'wood-work-furniture', label: 'Wood Works', icon: 'wood', hash: 'wood-work-furniture' },
+  { id: 'false-ceiling', label: 'False Ceiling', icon: 'ceiling', hash: 'false-ceiling' },
+  { id: 'doors', label: 'Doors', icon: 'spc', hash: 'doors' },
   { id: 'home-decor', label: 'Home Decor', icon: 'decor', hash: 'home-decor' },
 ];
 

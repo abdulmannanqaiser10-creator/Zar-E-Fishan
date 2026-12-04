@@ -17,8 +17,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.85rem;
-  padding-block: 0.4rem;
+  gap: 1rem;
+  padding-block: 0.55rem;
   overflow: visible;
 }
 

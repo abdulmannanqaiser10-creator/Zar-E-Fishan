@@ -67,13 +67,33 @@ const About = () => (
             Crafting Beautiful Spaces <em>Since Day One</em>
           </h1>
           <p>
-            Established in 2025, Zar-e-Fishan Interiors transforms residential, commercial
-            and corporate spaces through thoughtful design, quality materials and
-            professional execution. Every project is guided by clarity, craft and care.
+            Established in 2025, Zar-e-Fishan Interiors is an interior solutions
+            company committed to transforming residential, commercial and corporate
+            spaces through thoughtful design, quality materials and professional
+            execution.
           </p>
           <p>
-            From first consultation to final styling, we create interiors that feel calm,
-            refined and genuinely livable — with personal attention at every stage.
+            We believe every project deserves personal attention, proper planning and
+            a clear commitment to quality. Our approach goes beyond supplying
+            materials or completing installations. We focus on understanding each
+            client&apos;s requirements, helping them select suitable materials and
+            ensuring every stage of the project is handled with care and
+            responsibility.
+          </p>
+          <p>
+            Client satisfaction and trust are at the heart of everything we do. Our
+            team maintains close coordination with clients, site teams and
+            installation professionals, with regular site supervision so work
+            progresses according to agreed requirements and standards. From flooring,
+            wall panels and false ceilings to customised woodwork, wallpapers, window
+            blinds and decorative solutions, we aim to offer practical and
+            aesthetically pleasing options under one roof.
+          </p>
+          <p>
+            <strong>Our Vision:</strong> To become one of Pakistan&apos;s most trusted
+            interior solutions companies by building lasting relationships through
+            transparency, quality workmanship, reliable service and client
+            satisfaction.
           </p>
           <Link to="/contact" className="btn btn-primary">
             Start a Project →
@@ -157,14 +177,23 @@ const About = () => (
             <p className="founder-role">Founder & Director – Zar-e-Fishan Interiors</p>
             <div className="gold-line" />
             <p>
-              Ibad Imran Memon is the Founder and Director of Zar-e-Fishan Interiors. With
-              seven years of professional experience in the construction-related industry
-              and a background in ACCA studies, he brings a strong understanding of business
-              operations, project management and the construction sector.
+              Ibad Imran Memon is the Founder and Director of Zar-e-Fishan Interiors.
+              With seven years of professional experience in the construction-related
+              industry and a background in ACCA studies, he brings a strong
+              understanding of business operations, project management and the
+              construction sector.
             </p>
             <p>
-              Driven by a passion for interior design, he established Zar-e-Fishan Interiors
-              to provide practical, elegant and thoughtfully planned interior solutions.
+              Driven by a passion for interior design, he established Zar-e-Fishan
+              Interiors to provide practical, elegant and thoughtfully planned
+              interior solutions. He is also pursuing a Diploma in Interior Design
+              from Indus Valley School of Art and Architecture to further strengthen
+              his design knowledge and expertise.
+            </p>
+            <p>
+              His vision is to establish Zar-e-Fishan Interiors as one of
+              Pakistan&apos;s most trusted interior solutions companies, recognised
+              for quality, professionalism and lasting client relationships.
             </p>
           </div>
         </motion.div>

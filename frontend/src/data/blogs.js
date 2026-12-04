@@ -12,6 +12,7 @@ const blogs = [
     date: '2026-09-12',
     dateLabel: '12 September 2026',
     readTime: '8 min read',
+    author: 'Zar-e-Fishan Interiors',
     excerpt:
       'Vinyl, SPC and real wood each suit different rooms and lifestyles. This guide helps Karachi homeowners compare comfort, moisture resistance and daily upkeep before you commit.',
     image: '/images/blog/flooring-guide.jpg',
@@ -146,6 +147,7 @@ const blogs = [
     date: '2026-08-28',
     dateLabel: '28 August 2026',
     readTime: '8 min read',
+    author: 'Zar-e-Fishan Interiors',
     excerpt:
       'Wall panels give feature walls depth and moisture resistance without the mess of repeated repainting. Learn how PVC and WPC differ and where they shine in Karachi homes.',
     image: '/images/blog/wall-panels.jpg',
@@ -261,6 +263,7 @@ const blogs = [
     date: '2026-08-05',
     dateLabel: '5 August 2026',
     readTime: '9 min read',
+    author: 'Zar-e-Fishan Interiors',
     excerpt:
       'From quiet textures to bold murals, wallpaper is back in Pakistani homes. Here is how to match scale, colour and placement to each room without overwhelming the space.',
     image: '/images/blog/wallpaper-trends.jpg',
@@ -389,6 +392,7 @@ const blogs = [
     date: '2026-07-14',
     dateLabel: '14 July 2026',
     readTime: '8 min read',
+    author: 'Zar-e-Fishan Interiors',
     excerpt:
       'False ceilings hide wiring, improve lighting and define rooms — but should you choose POP or gypsum board? A practical comparison for Karachi apartments and houses.',
     image: '/images/blog/false-ceilings.jpg',
@@ -502,6 +506,7 @@ const blogs = [
     date: '2026-06-20',
     dateLabel: '20 June 2026',
     readTime: '8 min read',
+    author: 'Zar-e-Fishan Interiors',
     excerpt:
       'Roller, zebra, vertical and blackout blinds each solve different light and privacy needs. Use this guide to dress Karachi windows for heat, glare and everyday use.',
     image: '/images/blog/window-blinds.jpg',
@@ -621,6 +626,7 @@ const blogs = [
     date: '2026-05-30',
     dateLabel: '30 May 2026',
     readTime: '9 min read',
+    author: 'Zar-e-Fishan Interiors',
     excerpt:
       'A renovation that finishes on time starts with clear scope, realistic phasing and room-by-room priorities. Use this checklist before you break a single wall in your Karachi home.',
     image: '/images/blog/renovation-checklist.jpg',
